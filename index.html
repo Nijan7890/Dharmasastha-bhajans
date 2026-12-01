@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ayyappan Poojai &amp; Bhajan Schedule Generator</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;800&family=Lato:wght@400;700&family=Noto+Sans+Tamil:wght@600;800&display=swap">
+<style>
+:root{--bg:#fdf1d6;--ink:#3b0d11;--mut:#7a5a4a;--head:#6b1218;--gold:#d4a017;--glass:rgba(255,255,255,.6);--glass-b:rgba(255,255,255,.75);--sh:0 18px 40px rgba(107,18,24,.16);--inp:rgba(255,255,255,.8);--inp-sh:inset 3px 3px 7px rgba(150,100,40,.2),inset -3px -3px 7px rgba(255,255,255,.95);color-scheme:light;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17060a;--ink:#fbe9c6;--mut:#d2ac8c;--head:#f5c85b;--glass:rgba(255,255,255,.07);--glass-b:rgba(255,255,255,.17);--sh:0 20px 50px rgba(0,0,0,.5);--inp:rgba(0,0,0,.3);--inp-sh:inset 3px 3px 8px rgba(0,0,0,.55),inset -2px -2px 6px rgba(255,255,255,.07);color-scheme:dark}}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Lato,system-ui,Arial,sans-serif;line-height:1.5;min-height:100vh}
+body:before{content:"";position:fixed;inset:0;z-index:-1;background:radial-gradient(520px 520px at 6% 8%,rgba(240,138,28,.5),transparent 70%),radial-gradient(620px 620px at 96% 20%,rgba(190,30,45,.38),transparent 70%),radial-gradient(600px 600px at 40% 108%,rgba(212,160,23,.45),transparent 70%)}
+.wrap{max-width:1000px;margin:0 auto;padding:6px 14px 30px}
+header.top{width:min(1000px,calc(100% - 28px));margin:18px auto 8px;padding:30px 18px 26px;text-align:center;border-radius:30px;position:relative;overflow:hidden;color:#f7e3b0;background:linear-gradient(135deg,rgba(84,8,14,.95),rgba(150,32,30,.88));border:1px solid rgba(247,200,58,.55);box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.22)}
+header.top:before{content:"";position:absolute;width:340px;height:340px;left:50%;top:-190px;transform:translateX(-50%);background:radial-gradient(circle,rgba(255,200,80,.55),transparent 65%)}
+header.top svg{width:54px;height:54px;position:relative;filter:drop-shadow(0 0 12px rgba(255,170,40,.9))}
+header.top h1{position:relative;font-family:Cinzel,Georgia,serif;margin:4px 0 0;font-size:clamp(21px,5.2vw,36px);letter-spacing:1px;line-height:1.25;background:linear-gradient(180deg,#fff6cf,#f5c542);-webkit-background-clip:text;background-clip:text;color:transparent}
+header.top p{position:relative;margin:8px 0 0;color:#f6b25e;letter-spacing:2px;font-size:13px}
+.card{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(1.5);backdrop-filter:blur(18px) saturate(1.5);border:1px solid var(--glass-b);border-radius:26px;padding:22px;margin:18px 0;box-shadow:var(--sh),inset 0 1px 0 rgba(255,255,255,.45)}
+h2{display:flex;align-items:center;gap:12px;font-family:Cinzel,Georgia,serif;margin:0 0 16px;font-size:19px;color:var(--head)}
+h2 .no{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,#ffd45e,#e8791a);color:#4a0a10;font:800 16px Lato,Arial,sans-serif;box-shadow:0 4px 12px rgba(232,121,26,.5),inset 0 1px 0 rgba(255,255,255,.65)}
+.drop{display:block;border:2px dashed rgba(212,160,23,.85);border-radius:22px;padding:34px 14px;text-align:center;cursor:pointer;background:var(--inp);box-shadow:var(--inp-sh);transition:.2s}
+.drop:hover,.drop.over{transform:translateY(-2px);border-color:#ee6a0a;box-shadow:0 0 0 4px rgba(240,138,28,.2),var(--inp-sh)}
+.drop svg{width:56px;height:56px;display:block;margin:0 auto 10px}
+.drop b{display:block;font-size:18px;color:var(--head)}.drop small{display:block;margin-top:4px;color:var(--mut)}
+button,.btn{font:inherit;font-weight:700;border:0;border-radius:999px;padding:12px 22px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.18s;background:linear-gradient(135deg,#8d1b22,#560b12);color:#ffe9a0;box-shadow:0 8px 18px rgba(90,12,18,.35),inset 0 1px 0 rgba(255,255,255,.25)}
+button:hover,.btn:hover{transform:translateY(-2px)}button:active{transform:translateY(0)}
+button.alt,.btn.alt{background:var(--glass);color:var(--ink);border:1.5px solid rgba(212,160,23,.75);box-shadow:inset 0 1px 0 rgba(255,255,255,.4);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+button.saf{background:linear-gradient(135deg,#ffbc1f,#ee6a0a);color:#fff;box-shadow:0 10px 24px rgba(238,106,10,.5),inset 0 1px 0 rgba(255,255,255,.4)}
+button.wa{background:linear-gradient(135deg,#34d575,#128c4a);color:#fff;box-shadow:0 10px 24px rgba(18,140,74,.4),inset 0 1px 0 rgba(255,255,255,.4)}
+button:disabled{opacity:.55;cursor:wait}#gen{padding:14px 30px;font-size:17px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+select{font:inherit;font-weight:700;border:0;border-radius:999px;padding:11px 18px;color:var(--ink);background:var(--inp);box-shadow:var(--inp-sh);cursor:pointer}option{background:var(--bg);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}.chips:empty{display:none}
+.chip{padding:6px 14px;border-radius:999px;font-size:13px;font-weight:700;background:var(--glass);border:1px solid var(--glass-b);box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+.chip b{color:#ee6a0a}.chip.warn{border-color:#e8a317;color:#b45309}
+.row{display:grid;grid-template-columns:34px 160px 1fr 1.2fr 142px 42px;gap:10px;align-items:center;margin-bottom:10px}
+.row:not(.h){padding:10px;border-radius:18px;background:var(--glass);border:1px solid var(--glass-b);box-shadow:0 6px 16px rgba(0,0,0,.07)}
+.row.h{font-size:12px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:1px;padding:0 10px}
+.row input{width:100%;padding:11px 12px;border:0;border-radius:12px;background:var(--inp);box-shadow:var(--inp-sh);color:var(--ink);font:inherit;min-width:0}
+.row input:focus{outline:2px solid rgba(240,138,28,.8)}
+.row .n{color:var(--mut);text-align:center;font-weight:800}
+.row .x{padding:0;width:38px;height:38px;border-radius:50%;background:rgba(192,57,43,.14);color:#d6402f;border:1px solid rgba(192,57,43,.4);box-shadow:none}
+.dayc{display:block;font-size:12px;font-weight:700;color:#c0680a;margin:2px 0 0 4px}
+@media(max-width:720px){.row.h{display:none}.row:not(.h){grid-template-columns:30px 1fr 1fr 40px}
+.row input[data-k=name],.row input[data-k=loc],.row input[data-k=time]{grid-column:1/-1}.row:not(.h)>div:nth-child(2){grid-column:2/4}.row .n{grid-row:1}.row .x{grid-column:4;grid-row:1}.card{padding:16px;border-radius:22px}}
+#prev{text-align:center}#prev img{max-width:100%;height:auto;border:4px solid #d4a017;border-radius:16px;box-shadow:0 0 0 4px rgba(138,75,0,.35),0 0 50px rgba(240,170,30,.55),0 20px 40px rgba(0,0,0,.35)}
+#prev .bar{justify-content:center;margin-top:20px}
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(14px);background:rgba(40,10,14,.88);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border:1px solid rgba(247,200,58,.5);color:#f7e3b0;padding:11px 20px;border-radius:999px;opacity:0;transition:.3s;pointer-events:none;z-index:99;max-width:90vw;text-align:center;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.note{color:var(--mut);font-size:13px;margin:12px 0 0}
+.foot{text-align:center;padding:6px 14px 30px;color:var(--head);font-family:Cinzel,Georgia,serif;letter-spacing:3px;font-size:14px}
+/* ---------- POSTER (rendered off-screen at fixed 1080px) ---------- */
+#poster{position:fixed;left:-14000px;top:0;width:1080px;padding:0 54px 44px;color:#0f2a6b;font-family:'Noto Sans Tamil',Lato,Arial,sans-serif;font-weight:800;
+background:radial-gradient(circle at 50% 9%,#fffbd2 0,#ffe45e 30%,#ffc21f 65%,#f59a08 100%);overflow:hidden}
+#poster .rays,#poster .spk{position:absolute;left:0;top:0;z-index:1;pointer-events:none}
+#poster .gar{position:absolute;left:0;top:0;width:1080px;height:80px;z-index:5}
+#poster .pil{position:absolute;top:0;bottom:0;width:38px;background:repeating-linear-gradient(180deg,#a8640a 0 12px,#f7c83a 12px 26px,#fff3b0 26px 31px,#f7c83a 31px 38px);border:3px solid #7a4200;box-shadow:inset 0 0 0 4px rgba(122,66,0,.35);z-index:3}
+#poster .pil.l{left:0}#poster .pil.r{right:0}
+#poster .fr{position:absolute;left:46px;right:46px;top:10px;bottom:10px;border:3px solid rgba(138,75,0,.5);border-radius:12px;z-index:2}
+#poster .lot{position:absolute;bottom:8px;width:190px;z-index:4}#poster .lot.l{left:30px}#poster .lot.r{right:30px}
+#poster .in{position:relative;z-index:3}
+.p-top{display:grid;grid-template-columns:52px 1fr 270px 1fr 52px;align-items:center;padding-top:64px;column-gap:4px}
+.p-top svg.hl{width:50px;height:150px;align-self:start;justify-self:center;margin-top:-52px}
+.p-top .sw{display:flex;flex-direction:column;align-items:center;font-size:32px;line-height:1.38;color:#c1121f;text-align:center;text-shadow:0 2px 0 #fff3a0;white-space:nowrap}
+.p-top .sw svg{width:110px;margin-top:6px}
+.p-top svg.a,.p-top img.a{width:270px;height:270px}
+.p-top img.a{object-fit:cover;border:6px solid #d4a017;border-radius:135px 135px 16px 16px;box-shadow:0 0 0 4px #8a4b00,0 0 50px 14px rgba(255,255,255,.75),0 10px 22px rgba(60,20,0,.45)}
+.p-ban{position:relative;margin:16px 6px 0;padding:12px 26px;text-align:center;white-space:nowrap;line-height:1.3;color:#ffe9a0;background:linear-gradient(180deg,#f03a40 0,#c1121f 45%,#8f0b13 100%);border:5px solid #f7c83a;border-radius:54px;box-shadow:0 6px 0 #6e0810,0 10px 22px rgba(90,10,10,.4);text-shadow:0 3px 3px rgba(0,0,0,.5)}
+.p-ban span{font-size:52px}
+.p-ban:after{content:"";position:absolute;inset:5px;border:2px solid rgba(247,200,58,.75);border-radius:46px;pointer-events:none}
+.p-sub{display:flex;align-items:center;gap:16px;font-size:27px;color:#9b0d14;margin:16px 10px 14px;white-space:nowrap}
+.p-sub:before,.p-sub:after{content:"";flex:1;height:4px;border-radius:3px}
+.p-sub:before{background:linear-gradient(90deg,transparent,#c1121f)}.p-sub:after{background:linear-gradient(270deg,transparent,#c1121f)}
+.p-tb{border:4px solid #0f2a6b;border-radius:16px;overflow:hidden;background:#fff3c4;box-shadow:0 0 0 4px #f7c83a,0 0 0 7px #8a4b00,0 10px 24px rgba(90,40,0,.35)}
+.p-tb table{width:100%;border-collapse:collapse;table-layout:fixed}
+.p-tb th,.p-tb td{padding:0 6px;height:56px;white-space:nowrap;overflow:hidden;border:1px solid rgba(15,42,107,.2);font-size:26px;line-height:1.3;vertical-align:middle;text-align:center}
+.p-tb th{background:linear-gradient(180deg,#1d3f94,#0b1f58);color:#fff;font-size:26px;height:60px;border-color:rgba(255,255,255,.25);border-bottom:4px solid #f7c83a}
+.p-tb th:first-child{font-size:20px}
+.p-tb tr.b:nth-child(odd){background:#fff6cf}.p-tb tr.b:nth-child(even){background:#ffe48a}
+.p-tb td.s i{display:inline-block;width:38px;height:38px;line-height:38px;border-radius:50%;background:linear-gradient(180deg,#e0242c,#9b0d14);color:#fff3c4;font-style:normal;font-size:.78em;box-shadow:0 2px 0 #6e0810}
+.p-tb td.n{text-align:left;padding-left:14px}
+.dg{display:grid;grid-template-columns:5.6em 4.5em;justify-content:center;column-gap:.25em;align-items:baseline;text-align:left;color:#b0151e}
+.dg small{font-size:.78em}
+.tm{display:inline-block;padding:3px 12px;border-radius:20px;font-size:.92em;line-height:1.35}
+.tm.m{background:linear-gradient(180deg,#ffb74d,#f57c00);color:#3b1a00}.tm.e{background:linear-gradient(180deg,#2b4fb5,#0f2a6b);color:#ffe9a0}
+.p-cl{width:170px;margin:22px auto -2px;text-align:center;font-size:21px;letter-spacing:3px;color:#ffe9a0;background:#8f0b13;border-radius:12px 12px 0 0;padding:2px 0}
+.p-ct{display:grid;border:5px solid #f7c83a;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 8px 18px rgba(90,40,0,.3)}
+.p-ct>div{text-align:center;border-right:2px solid #f7c83a;min-width:0}.p-ct>div:last-child{border:0}
+.p-ct b{display:block;background:linear-gradient(180deg,#e0242c,#8a0b12);color:#ffd84a;font-size:30px;padding:6px 4px}
+.p-ct span{display:block;font-size:34px;padding:9px 4px;color:#0f2a6b;font-family:Lato,Arial,sans-serif}
+.p-ft{position:relative;margin:26px 150px 0;padding:12px 20px;text-align:center;white-space:nowrap;line-height:1.3;color:#ffe45c;background:linear-gradient(180deg,#f03a40 0,#c1121f 45%,#8f0b13 100%);border:5px solid #f7c83a;border-radius:54px;box-shadow:0 6px 0 #6e0810,0 10px 22px rgba(90,10,10,.4);text-shadow:0 3px 3px rgba(0,0,0,.5)}
+.p-ft span{font-size:44px}
+.p-dy{display:block;width:520px;height:58px;margin:10px auto 0}
+</style>
+</head>
+<body>
+<header class="top"><svg viewBox="0 0 60 70" aria-hidden="true"><path d="M30 2Q46 24 30 38Q14 24 30 2Z" fill="#ff9f1c"/><path d="M30 16Q37 27 30 36Q23 27 30 16Z" fill="#fff3b0"/><path d="M4 42H56Q54 62 30 64Q6 62 4 42Z" fill="#d4a017"/><ellipse cx="30" cy="42" rx="26" ry="5" fill="#f5c542"/></svg><h1>Ayyappan Poojai &amp; Bhajan Schedule Generator</h1><p>SWAMIYE SARANAM AYYAPPA · ஸ்வாமியே சரணம் ஐயப்பா</p></header>
+<div class="wrap">
+ <section class="card">
+  <h2><span class="no">1</span>Upload schedule</h2>
+  <label class="drop" id="drop" for="file"><svg viewBox="0 0 64 64" fill="none" stroke="#e8791a" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 42V14M20 26L32 14l12 12"/><path d="M12 38v10a6 6 0 006 6h28a6 6 0 006-6V38"/></svg><b>Tap to choose or drop your Excel file here</b><small>XLSX, XLS or CSV · columns: Date, Swamy Name, Location, Time</small></label>
+  <input type="file" id="file" accept=".xlsx,.xls,.csv" hidden>
+  <div class="bar"><button class="alt" id="sample">Try sample data</button><button class="alt" id="clear">Clear &amp; upload another</button></div>
+  <p class="note" id="info">Dates like 25/12/2026 are read as day/month/year. Weekdays are worked out automatically.</p>
+ </section>
+ <section class="card">
+  <h2><span class="no">2</span>Check &amp; edit entries</h2>
+  <div class="chips" id="stats"></div>
+  <div class="row h"><div>#</div><div>Date</div><div>Swamy name</div><div>Location</div><div>Time</div><div></div></div>
+  <div id="rows"></div>
+  <div class="bar"><button class="alt" id="add">+ Add row</button><button class="alt" id="sort">Sort by date</button><button class="saf" id="gen">Generate poster</button></div>
+ </section>
+ <section class="card">
+  <h2><span class="no">3</span>Poster language · மொழி</h2>
+  <div class="bar" style="margin:0 0 10px"><select id="lang"><option value="ta">தமிழ் (Tamil)</option><option value="en">English</option></select><select id="qual" title="Image size"><option value="1.5">Small file</option><option value="2" selected>Medium (best for WhatsApp)</option><option value="3">HD (large file)</option></select></div>
+  <div class="bar" style="margin:0 0 10px;align-items:center"><label class="btn alt" for="pimg">Upload poster image (PNG)</label><input type="file" id="pimg" accept="image/png,image/jpeg,image/webp" hidden><img id="pthumb" alt="" style="height:48px;display:none;border-radius:6px"><button class="alt" id="pimgx" hidden>Use default image</button></div>
+  <p class="note">Group name and contact numbers are fixed on the poster. They can be changed in the POSTER_CONFIG block at the top of the page’s code.</p>
+ </section>
+ <section class="card" id="prev" hidden>
+  <h2><span class="no">4</span>Poster preview</h2>
+  <img id="img" alt="Generated schedule poster">
+  <div class="bar" style="justify-content:center"><button id="dl">Download PNG</button><button class="saf" id="share">Share</button><button class="wa" id="wa">WhatsApp</button></div>
+  <p class="note">If sharing isn’t supported on your device, the image is downloaded — attach it manually in WhatsApp.</p>
+ </section>
+</div>
+<footer class="foot">🪔 SWAMIYE SARANAM AYYAPPA 🪔</footer>
+<div id="poster"></div>
+<div id="toast"></div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script>
+/* =====================================================================
+   FIXED POSTER DETAILS  —  EDIT ONLY THIS BLOCK TO CHANGE THE POSTER
+   To change a contact person, change the name and phone number below.
+   Add or remove lines (use up to 4 for the best fit). Leave phone as ''
+   to hide a contact. Then save the file / re-publish the page.
+   ===================================================================== */
+const POSTER_CONFIG={
+ group:'ஸ்ரீ தர்மசாஸ்தா பஜனை குழு',          // group name shown in the red banner (Tamil poster)
+ englishGroup:'SRI DHARMASASTHA BHAJANAI GROUP', // group name used on the English poster
+ image:'', // OPTIONAL fixed poster image: paste a full  data:image/png;base64,...  string here (or just use the Upload button on the page)
+ contacts:[
+  {name:'வெங்கட்',  phone:'9941611622'},
+  {name:'உதயா',     phone:'8190921098'},
+  {name:'பவானி',    phone:'9123553869'},
+  {name:'நிஜந்தன்', phone:'9710970988'}
+ ]
+};
+/* ===================================================================== */
+const $=id=>document.getElementById(id);
+const DAYS=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+let rows=[],blob=null,uid=0;
+const pad=n=>String(n).padStart(2,'0');
+function toast(m){const t=$('toast');t.textContent=m;t.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',3200)}
+function save(){try{sessionStorage.setItem('ayy_rows',JSON.stringify(rows))}catch(e){}}
+function load(){try{const s=sessionStorage.getItem('ayy_rows');if(s)rows=JSON.parse(s)}catch(e){}}
+/* ---------- parsing ---------- */
+function ymd(y,m,d){if(y<100)y+=2000;const t=new Date(y,m-1,d);return t.getMonth()===m-1&&t.getDate()===d?`${y}-${pad(m)}-${pad(d)}`:''}
+function parseDate(v){
+ if(v instanceof Date&&!isNaN(v)){const x=new Date(v.getTime()+12*36e5);return ymd(x.getFullYear(),x.getMonth()+1,x.getDate())}
+ if(typeof v==='number'&&v>1){const p=XLSX.SSF.parse_date_code(v);return p?ymd(p.y,p.m,p.d):''}
+ const s=String(v||'').trim();if(!s)return'';
+ let m=s.match(/^(\d{4})[-\/.](\d{1,2})[-\/.](\d{1,2})/);if(m)return ymd(+m[1],+m[2],+m[3]);
+ m=s.match(/^(\d{1,2})[-\/.](\d{1,2})[-\/.](\d{2,4})/);if(m)return ymd(+m[3],+m[2],+m[1]);
+ const t=new Date(s);return isNaN(t)?'':ymd(t.getFullYear(),t.getMonth()+1,t.getDate());
+}
+function parseTime(v){
+ if(v instanceof Date&&!isNaN(v)){const x=new Date(v.getTime()+30000);return pad(x.getHours())+':'+pad(x.getMinutes())}
+ if(typeof v==='number'){const f=v%1,mins=Math.round(f*1440);return pad(Math.floor(mins/60)%24)+':'+pad(mins%60)}
+ const s=String(v||'').trim();if(!s)return'';
+ let m=s.match(/(\d{1,2})\s*[:.]\s*(\d{2})\s*([ap]\.?m)?/i),h,mi;
+ if(m){h=+m[1];mi=+m[2]}else{m=s.match(/(\d{1,2})\s*([ap]\.?m)/i);if(!m)return'';h=+m[1];mi=0;m[3]=m[2]}
+ let ap=(m[3]||'').toLowerCase();if(!ap){if(/மாலை|இரவு|மதியம்|பிற்பகல்/.test(s))ap='p';else if(/காலை/.test(s))ap='a'}if(ap.startsWith('p')&&h<12)h+=12;if(ap.startsWith('a')&&h===12)h=0;
+ return h<24&&mi<60?pad(h)+':'+pad(mi):'';
+}
+function parseSheet(data){
+ const wb=XLSX.read(data,{type:'array',cellDates:true});
+ const aoa=XLSX.utils.sheet_to_json(wb.Sheets[wb.SheetNames[0]],{header:1,raw:true,defval:''});
+ const rx={date:/date|dt|தேதி/i,name:/swam|swami|name|guru|bhajan|group|பெயர்/i,loc:/location|place|venue|address|temple|இடம்/i,time:/time|session|நேரம்/i};
+ let hr=-1,map={};
+ for(let i=0;i<Math.min(6,aoa.length);i++){const mp={};aoa[i].forEach((c,j)=>{if(typeof c!=='string')return;for(const k in rx)if(!(k in mp)&&rx[k].test(c))mp[k]=j});if(Object.keys(mp).length>=2){hr=i;map=mp;break}}
+ const keys=['date','name','loc','time'];
+ if(hr<0){keys.forEach((k,i)=>map[k]=i)}
+ else{const used=new Set(Object.values(map));let free=(aoa[hr]||[]).map((_,j)=>j).filter(j=>!used.has(j));keys.forEach(k=>{if(!(k in map)&&free.length)map[k]=free.shift()})}
+ const out=[];
+ for(let i=hr+1;i<aoa.length;i++){const r=aoa[i];if(!r||r.every(c=>c===''))continue;
+  const g=k=>map[k]===undefined?'':r[map[k]];
+  const e={id:++uid,date:parseDate(g('date')),name:cl(g('name')),loc:cl(g('loc')),time:parseTime(g('time'))};
+  if(e.date||e.name||e.loc)out.push(e)}
+ return out;
+}
+/* ---------- helpers ---------- */
+/* strips stray zero-width characters and orphaned Tamil vowel signs that show as dotted circles */
+const cl=v=>String(v??'').normalize('NFC').replace(/[\u200B-\u200D\uFEFF\u00A0]/g,' ').replace(/(^|[^\u0B80-\u0BFF])[\u0BBE-\u0BCD\u0BD7]+/g,'$1').replace(/([\u0BBE-\u0BCC])[\u0BBE-\u0BCD\u0BD7]+/g,'$1').replace(/\s+/g,' ').trim();
+const sortRows=()=>rows.sort((a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||(a.time||'').localeCompare(b.time||''));
+const TD=['ஞாயிறு','திங்கள்','செவ்வாய்','புதன்','வியாழன்','வெள்ளி','சனி'];
+const dayOf=(d,l)=>{if(!d)return'—';const[y,m,dd]=d.split('-').map(Number);return((l||cfg.lang)==='ta'?TD:DAYS)[new Date(y,m-1,dd).getDay()]};
+const fmtDate=d=>{if(!d)return'—';const[y,m,dd]=d.split('-').map(Number);return`${pad(dd)} ${MON[m-1]} ${y}`};
+function t12(t){if(!t)return'';let[h,m]=t.split(':').map(Number);const ap=h>=12?'PM':'AM';h=h%12||12;return`${h}:${pad(m)} ${ap}`}
+const sess=t=>!t?'—':(+t.split(':')[0]<12?'Morning':'Evening');
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+/* ---------- editor ---------- */
+function render(){
+ const box=$('rows');box.innerHTML='';
+ if(!rows.length)box.innerHTML='<p class="note">No entries yet — upload a file, try the sample data, or add a row.</p>';
+ rows.forEach((r,i)=>{
+  const d=document.createElement('div');d.className='row';
+  d.innerHTML=`<div class="n">${i+1}</div><div><input type="date" data-k="date" value="${esc(r.date)}"><span class="dayc">${dayOf(r.date)}</span></div><input data-k="name" placeholder="Swamy name" value="${esc(r.name)}"><input data-k="loc" placeholder="Location" value="${esc(r.loc)}"><input type="time" data-k="time" value="${esc(r.time)}"><button class="x" title="Delete row" aria-label="Delete row">✕</button>`;
+  d.querySelectorAll('input').forEach(inp=>inp.addEventListener('change',()=>{r[inp.dataset.k]=inp.value.trim();if(inp.dataset.k==='date'){sortRows();render()}save()}));
+  d.querySelector('.x').onclick=()=>{rows.splice(i,1);save();render()};
+  box.appendChild(d)});
+ save();
+}
+async function handleFile(f){
+ if(!f)return;
+ try{rows=parseSheet(new Uint8Array(await f.arrayBuffer()));sortRows();render();
+  $('info').textContent=rows.length?`Loaded ${rows.length} entries from ${f.name}. Review them below.`:'No rows found — check the file has Date, Swamy Name, Location and Time columns.';
+  toast(rows.length?'Schedule loaded':'No entries found')}
+ catch(e){toast('Could not read that file')}
+}
+$('file').onchange=e=>{handleFile(e.target.files[0]);e.target.value=''};
+const dz=$('drop');
+['dragover','dragenter'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.add('over')}));
+['dragleave','drop'].forEach(ev=>dz.addEventListener(ev,e=>{e.preventDefault();dz.classList.remove('over')}));
+dz.addEventListener('drop',e=>handleFile(e.dataTransfer.files[0]));
+$('add').onclick=()=>{rows.push({id:++uid,date:'',name:'',loc:'',time:''});render()};
+$('sort').onclick=()=>{sortRows();render();toast('Sorted by date')};
+$('clear').onclick=()=>{rows=[];blob=null;$('prev').hidden=true;save();render();$('info').textContent='Cleared. Upload another file.'};
+const DEFG=POSTER_CONFIG.group;
+let cfg={lang:'ta',img:POSTER_CONFIG.image||'',group:POSTER_CONFIG.group,ct:POSTER_CONFIG.contacts.map(c=>({n:c.name,p:c.phone}))};
+function loadCfg(){try{const c=sessionStorage.getItem('ayy_lang');if(c)cfg.lang=c;const m=sessionStorage.getItem('ayy_img');if(m)cfg.img=m}catch(e){}}
+function thumb(){const t=$('pthumb');t.style.display=cfg.img?'inline-block':'none';if(cfg.img)t.src=cfg.img;$('pimgx').hidden=!cfg.img||cfg.img===POSTER_CONFIG.image&&!!POSTER_CONFIG.image}
+$('pimg').onchange=e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+ const u=URL.createObjectURL(f),im=new Image();
+ im.onload=()=>{const k=Math.min(1,700/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+  cfg.img=c.toDataURL('image/png');try{sessionStorage.setItem('ayy_img',cfg.img)}catch(x){}URL.revokeObjectURL(u);thumb();toast('Poster image updated')};
+ im.onerror=()=>toast('Could not read that image');im.src=u};
+$('pimgx').onclick=()=>{cfg.img=POSTER_CONFIG.image||'';try{sessionStorage.removeItem('ayy_img')}catch(x){}thumb();toast('Default image restored')};
+function cfgUI(){thumb();$('lang').value=cfg.lang;$('lang').onchange=e=>{cfg.lang=e.target.value;try{sessionStorage.setItem('ayy_lang',cfg.lang)}catch(x){}render()}}
+$('sample').onclick=()=>{
+ const s=[['குரு செல்வம்','2026-11-22','ரேவதிபுரம்','21:30'],['மணி','2026-11-22','நீலமங்கலம்','18:30'],['நந்து','2026-11-25','நீலமங்கலம்','18:30'],['உதயா உறவினர்','2026-11-26','ஆதனூர்','18:30'],['தனபால்','2026-11-28','ஜயஞ்சேரி','18:30'],['விஜய்','2026-11-29','கீரப்பாக்கம்','18:30'],['குரோம்பேட்டை','2026-12-02','குரோம்பேட்டை','18:30'],['கோவில் பொதுபூஜை','2026-12-03','அருங்கால்','18:30'],['ஜயஞ்சேரி','2026-12-04','ஜயஞ்சேரி','18:30'],['சிற்றரசன்','2026-12-06','ஜயஞ்சேரி','18:30'],['உமாபதி','2026-12-06','ஜயஞ்சேரி','18:30'],['பன்னீர்','2026-12-07','ஊரப்பாக்கம்','18:30'],['புஜ்ஜி','2026-12-14','ஜயஞ்சேரி','18:30'],['சாந்தியம்மன்','2026-12-12','VPK நகர்','18:30'],['வேலு','2026-12-13','ஜயஞ்சேரி','18:30'],['விநாயகர் கோவில்','2026-12-20','ஜயஞ்சேரி','18:30'],['பிரவீன்','2026-12-21','மேல்மருவத்தூர்','18:30'],['சுபாஷ்','2026-12-20','ஜயஞ்சேரி','09:00'],['நிர்மல்','2026-12-13','ஊரப்பாக்கம்','09:00'],['அருண்','2026-12-16','கோடம்பாக்கம்','18:30'],['கோவில் பொதுபூஜை','2026-12-18','ஊரப்பாக்கம்','18:30'],['சக்தி','2026-12-22','ஜயஞ்சேரி','18:30'],['தீபன்','2026-12-23','ஜயஞ்சேரி','18:30'],['கார்த்திக்','2026-12-24','குரோம்பேட்டை','18:30']];
+ rows=s.map(a=>({id:++uid,name:a[0],date:a[1],loc:a[2],time:a[3]}));sortRows();render();
+ $('info').textContent='Sample (Tamil Dharmasastha poster data) loaded — edit freely.'};
+/* ---------- poster ---------- */
+const petal='M100 132C68 104 74 52 100 14C126 52 132 104 100 132Z';
+const lotus=()=>`<svg viewBox="-30 0 260 150"><path d="M-24 142C20 104 62 120 100 140C62 152 8 152 -24 142Z" fill="#16803d" stroke="#0b5d2a" stroke-width="2"/><path d="M224 142C180 104 138 120 100 140C138 152 192 152 224 142Z" fill="#16803d" stroke="#0b5d2a" stroke-width="2"/>${[[-74,'#db2777'],[74,'#db2777'],[-50,'#ec4899'],[50,'#ec4899'],[-26,'#f472b6'],[26,'#f472b6'],[0,'#f9a8d4']].map(([r,c])=>`<g transform="rotate(${r} 100 132)"><path d="${petal}" fill="${c}" stroke="#9d174d" stroke-width="2"/><path d="M100 120C92 96 94 64 100 38" stroke="#fff" stroke-opacity=".5" stroke-width="3" fill="none"/></g>`).join('')}<circle cx="100" cy="122" r="9" fill="#fbbf24" stroke="#b45309" stroke-width="2"/></svg>`;
+const hang=c=>`<svg class="hl ${c}" viewBox="0 0 60 170"><path d="M30 0V78" stroke="#8a4b00" stroke-width="4" stroke-dasharray="6 3"/><path d="M30 52Q44 70 30 84Q16 70 30 52Z" fill="#ff7a00"/><path d="M30 64Q36 73 30 82Q24 73 30 64Z" fill="#fff3a0"/><path d="M6 94H54Q50 130 30 132Q10 130 6 94Z" fill="#c98a12" stroke="#8a4b00" stroke-width="3"/><ellipse cx="30" cy="94" rx="24" ry="6" fill="#f7c83a" stroke="#8a4b00" stroke-width="2"/><circle cx="30" cy="140" r="5" fill="#c1121f"/><path d="M30 145V165" stroke="#8a4b00" stroke-width="3"/></svg>`;
+const G='#f2b138',D='#8a4b00';
+const statue=`<svg class="a" viewBox="0 0 300 300"><defs><radialGradient id="hg"><stop offset=".6" stop-color="#fff7b0" stop-opacity=".9"/><stop offset="1" stop-color="#f5a300" stop-opacity="0"/></radialGradient></defs>
+<circle cx="150" cy="150" r="148" fill="url(#hg)"/><circle cx="150" cy="150" r="141" fill="none" stroke="#c98a12" stroke-width="12" stroke-dasharray="7 7"/>
+<circle cx="150" cy="150" r="132" fill="#0b5d2a" stroke="#b8730a" stroke-width="7"/><circle cx="150" cy="150" r="121" fill="none" stroke="#f7c83a" stroke-width="2.5"/>
+<g stroke="#2f9a55" stroke-width="3" opacity=".45">${[0,30,60,90,120,150].map(a=>`<line x1="150" y1="20" x2="150" y2="280" transform="rotate(${a} 150 150)"/>`).join('')}</g>
+<g fill="#ff5a8a" stroke="#fff" stroke-width="1">${[-50,-30,-10,10,30,50].map(a=>`<circle cx="150" cy="30" r="6" transform="rotate(${a} 150 150)"/>`).join('')}</g>
+<path d="M126 86H174L167 68H133Z" fill="#f7c83a" stroke="${D}" stroke-width="2.5"/><path d="M135 68H165L158 50H142Z" fill="#f7c83a" stroke="${D}" stroke-width="2.5"/><path d="M143 50H157L150 28Z" fill="#f7c83a" stroke="${D}" stroke-width="2.5"/><circle cx="150" cy="26" r="4" fill="#c1121f"/><circle cx="150" cy="77" r="4" fill="#c1121f"/>
+<path d="M150 144C168 150 192 142 200 148L204 214H96L100 148C108 142 132 150 150 144Z" fill="#eab22f" stroke="${D}" stroke-width="3"/>
+<path d="M112 150Q94 182 86 214M188 150Q206 182 214 214" stroke="${D}" stroke-width="22" stroke-linecap="round" fill="none"/><path d="M112 150Q94 182 86 214M188 150Q206 182 214 214" stroke="${G}" stroke-width="16" stroke-linecap="round" fill="none"/>
+<circle cx="86" cy="216" r="10" fill="${G}" stroke="${D}" stroke-width="2.5"/><circle cx="214" cy="216" r="10" fill="${G}" stroke="${D}" stroke-width="2.5"/>
+<path d="M124 150Q150 196 176 150" stroke="#c1121f" stroke-width="7" fill="none"/><path d="M116 152Q150 214 184 152" stroke="#fff" stroke-width="8" stroke-dasharray="1 10" stroke-linecap="round" fill="none"/>
+<rect x="143" y="128" width="14" height="16" fill="#e29f23"/><ellipse cx="150" cy="106" rx="21" ry="25" fill="${G}" stroke="${D}" stroke-width="2.5"/>
+<ellipse cx="127" cy="108" rx="5" ry="9" fill="${G}" stroke="${D}" stroke-width="2"/><ellipse cx="173" cy="108" rx="5" ry="9" fill="${G}" stroke="${D}" stroke-width="2"/><circle cx="127" cy="120" r="3.5" fill="#c1121f"/><circle cx="173" cy="120" r="3.5" fill="#c1121f"/>
+<path d="M138 103Q143 99 147 103M153 103Q157 99 162 103" stroke="#3b0d11" stroke-width="2.5" fill="none"/><path d="M150 94V100" stroke="#c1121f" stroke-width="4"/><path d="M143 117Q150 123 157 117" stroke="#9b2a1a" stroke-width="2.5" fill="none"/>
+<ellipse cx="150" cy="222" rx="78" ry="19" fill="#f2b827" stroke="${D}" stroke-width="3"/><path d="M92 216Q150 240 208 216" stroke="#c1121f" stroke-width="7" fill="none"/>
+<g fill="#ec4899" stroke="#9d174d" stroke-width="1.5">${[-3,-2,-1,0,1,2,3].map(k=>`<ellipse cx="${150+k*26}" cy="250" rx="13" ry="20" transform="rotate(${k*14} ${150+k*26} 262)"/>`).join('')}</g></svg>`;
+const L={ta:{no:'S. No',name:'பெயர்',date:'நிகழ்ச்சி தேதி',time:'நேரம்',loc:'இடம்',sw:'ஸ்வாமியே<br>சரணம் ஐயப்பா!',sw1:'ஸ்வாமியே சரணம் ஐயப்பா!',sub:'ஐயப்பன் பூஜை & பஜனை அட்டவணை - ஊரப்பாக்கம்'},
+ en:{no:'S. No',name:'Swamy Name',date:'Date',time:'Time',loc:'Location',sw:'SWAMIYE<br>SARANAM AYYAPPA!',sw1:'SWAMIYE SARANAM AYYAPPA!',sub:'AYYAPPAN POOJAI & BHAJAN SCHEDULE'}};
+const dmy=d=>{if(!d)return'—';const[y,m,dd]=d.split('-');return`${dd}-${m}-${y}`};
+function tdisp(t,l){if(!t)return'—';let[h,m]=t.split(':').map(Number);if(l==='en')return t12(t);return`${h<12?'காலை':'மாலை'} ${h%12||12}.${pad(m)}`}
+const flower=(x,y,r,c)=>`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}" fill="${c}" stroke="#c25e00" stroke-width="1.5"/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r*.45}" fill="#ffe082"/>`;
+function garland(){let o='';for(let k=0;k<3;k++)for(let i=0;i<=13;i++){const t=i/13,x=47+k*329+t*329,y=8+44*Math.sin(Math.PI*t);o+=flower(x,y+9,11,'#ffa000')+flower(x,y,13,'#ff6f00')}return`<svg class="gar" viewBox="0 0 1080 80">${o}</svg>`}
+function rays(){let o='';for(let i=0;i<18;i++){const a=i*20*Math.PI/180,b=(i*20+10)*Math.PI/180,R=1000,cx=540,cy=190;o+=`<path d="M${cx} ${cy}L${(cx+R*Math.cos(a)).toFixed(0)} ${(cy+R*Math.sin(a)).toFixed(0)}L${(cx+R*Math.cos(b)).toFixed(0)} ${(cy+R*Math.sin(b)).toFixed(0)}Z" fill="url(#rg)"/>`}return`<svg class="rays" width="1080" height="760" viewBox="0 0 1080 760"><defs><radialGradient id="rg" gradientUnits="userSpaceOnUse" cx="540" cy="190" r="640"><stop offset="0" stop-color="#fff" stop-opacity=".8"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>${o}</svg>`}
+function diyaRow(){let o='<defs><radialGradient id="gl"><stop offset="0" stop-color="#fff59d" stop-opacity=".95"/><stop offset="1" stop-color="#ff9800" stop-opacity="0"/></radialGradient></defs>';for(let i=0;i<9;i++){const x=34+i*56;o+=`<circle cx="${x}" cy="20" r="20" fill="url(#gl)"/><path d="M${x} 6Q${x+8} 18 ${x} 25Q${x-8} 18 ${x} 6Z" fill="#ff7a00"/><path d="M${x} 13Q${x+4} 19 ${x} 24Q${x-4} 19 ${x} 13Z" fill="#fff3a0"/><path d="M${x-20} 30H${x+20}Q${x+17} 52 ${x} 53Q${x-17} 52 ${x-20} 30Z" fill="#c98a12" stroke="#8a4b00" stroke-width="2"/><ellipse cx="${x}" cy="30" rx="20" ry="4.5" fill="#f7c83a" stroke="#8a4b00" stroke-width="1.5"/>`}return`<svg class="p-dy" viewBox="0 0 520 58">${o}</svg>`}
+function buildPoster(list){
+ const l=cfg.lang,T=L[l];
+ const grp=l==='en'?POSTER_CONFIG.englishGroup:POSTER_CONFIG.group;
+ const body=list.map((r,i)=>{const h=r.time?+r.time.split(':')[0]:18;return`<tr class="b"><td class="s"><i>${i+1}</i></td><td class="n">${esc(cl(r.name))||'—'}</td><td class="d"><div class="dg"><span>${dmy(r.date)}</span><small>(${dayOf(r.date,l)})</small></div></td><td><span class="tm ${h<12?'m':'e'}">${tdisp(r.time,l)}</span></td><td>${esc(cl(r.loc))||'—'}</td></tr>`}).join('');
+ const ct=cfg.ct.filter(c=>c.p.trim());
+ const cts=ct.length?`<div class="p-cl">${l==='en'?'CONTACT':'தொடர்புக்கு'}</div><div class="p-ct" style="grid-template-columns:repeat(${ct.length},1fr)">${ct.map(c=>`<div><b>${esc(cl(c.n))||'&nbsp;'}</b><span>${esc(c.p)}</span></div>`).join('')}</div>`:'';
+ const pic=cfg.img?`<img class="a" src="${cfg.img}" alt="">`:statue;
+ const side=`<div class="sw"><span>${T.sw}</span>${lotus()}</div>`;
+ $('poster').innerHTML=`${rays()}<div class="pil l"></div><div class="pil r"></div><div class="fr"></div>${garland()}<div class="lot l">${lotus()}</div><div class="lot r">${lotus()}</div><div class="in">
+ <div class="p-top">${hang('')}${side}${pic}${side}${hang('')}</div>
+ <div class="p-ban"><span>${esc(cl(grp))}</span></div><div class="p-sub"><span>${T.sub}</span></div>
+ <div class="p-tb"><table><colgroup><col style="width:66px"><col style="width:246px"><col style="width:292px"><col style="width:172px"><col></colgroup><tr><th>${T.no}</th><th>${T.name}</th><th>${T.date}</th><th>${T.time}</th><th>${T.loc}</th></tr>${body}</table></div>
+ ${cts}<div class="p-ft"><span>${T.sw1}</span></div>${diyaRow()}</div>`;
+}
+function sparkles(){const el=$('poster'),H=el.offsetHeight;let sd=7;const r=()=>(sd=(sd*16807)%2147483647)/2147483647;let o='';
+ for(let i=0;i<80;i++){const x=r()*1080,y=r()*H,z=4+r()*10,op=(.35+r()*.5).toFixed(2);o+=`<path d="M${x.toFixed(0)} ${(y-z).toFixed(0)}Q${x.toFixed(0)} ${y.toFixed(0)} ${(x+z).toFixed(0)} ${y.toFixed(0)}Q${x.toFixed(0)} ${y.toFixed(0)} ${x.toFixed(0)} ${(y+z).toFixed(0)}Q${x.toFixed(0)} ${y.toFixed(0)} ${(x-z).toFixed(0)} ${y.toFixed(0)}Q${x.toFixed(0)} ${y.toFixed(0)} ${x.toFixed(0)} ${(y-z).toFixed(0)}Z" fill="#fff" opacity="${op}"/>`}
+ el.insertAdjacentHTML('afterbegin',`<svg class="spk" width="1080" height="${H}" viewBox="0 0 1080 ${H}">${o}</svg>`)}
+function fitSpan(box,pad){const sp=box.querySelector('span');let f=parseFloat(getComputedStyle(sp).fontSize);while(sp.offsetWidth>box.clientWidth-pad&&f>18){f-=1;sp.style.fontSize=f+'px'}}
+function fit(){
+ document.querySelectorAll('#poster .p-ban,#poster .p-ft').forEach(b=>fitSpan(b,100));
+ document.querySelectorAll('#poster .p-sub').forEach(b=>{const sp=b.querySelector('span');let f=27;while(sp.offsetWidth>b.clientWidth*.7&&f>16){f-=1;sp.style.fontSize=f+'px'}});
+ document.querySelectorAll('#poster .p-top .sw').forEach(b=>{const sp=b.querySelector('span');let f=32;while(sp.scrollWidth>b.clientWidth&&f>20){f-=1;sp.style.fontSize=f+'px'}});
+ const rows=[...document.querySelectorAll('#poster table tr')];if(!rows.length)return;
+ for(let c=1;c<rows[0].cells.length;c++){
+  const body=rows.slice(1).map(r=>r.cells[c]);let min=99;
+  body.forEach(el=>{let f=parseFloat(getComputedStyle(el).fontSize);while(el.scrollWidth>el.clientWidth+1&&f>20){f-=1;el.style.fontSize=f+'px'}min=Math.min(min,f)});
+  body.forEach(el=>{el.style.fontSize=min+'px';if(el.scrollWidth>el.clientWidth+1)el.style.whiteSpace='normal'});
+ }
+}
+$('gen').onclick=async()=>{
+ const list=rows.filter(r=>r.date||r.name||r.loc);
+ if(!list.length){toast('Please add some schedule entries first');return}
+ const b=$('gen');b.disabled=true;b.textContent='Generating…';
+ try{
+  sortRows();render();buildPoster(sortRows()&&rows.filter(r=>r.date||r.name||r.loc));
+  if(document.fonts){try{await document.fonts.load("800 30px 'Noto Sans Tamil'",'தமிழ்')}catch(e){}await document.fonts.ready}
+  await Promise.all([...document.querySelectorAll('#poster img')].map(i=>i.decode?i.decode().catch(()=>{}):0));
+  fit();sparkles();
+  const el=$('poster'),h=el.offsetHeight;
+  const s=Math.max(1,Math.min(+$('qual').value||2,14000/h,Math.sqrt(16e6/(1080*h))));
+  const cv=await html2canvas(el,{scale:s,backgroundColor:'#3a060b',logging:false});
+  blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+  if(!blob)throw 0;
+  const old=$('img').src;$('img').src=URL.createObjectURL(blob);if(old.startsWith('blob:'))URL.revokeObjectURL(old);
+  $('prev').hidden=false;$('prev').scrollIntoView({behavior:'smooth'});
+ }catch(e){toast('Could not create the image. Try fewer rows or another browser.')}
+ b.disabled=false;b.textContent='Generate poster';
+};
+/* ---------- share ---------- */
+const fname='ayyappan-poojai-bhajan-schedule.png';
+function download(){if(!blob)return;const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=fname;document.body.appendChild(a);a.click();a.remove();toast('Image downloaded')}
+async function share(wa){
+ if(!blob)return;
+ const f=new File([blob],fname,{type:'image/png'});
+ if(navigator.canShare&&navigator.canShare({files:[f]})){
+  try{await navigator.share({files:[f],title:'Ayyappan Poojai & Bhajan Schedule',text:'Swamiye Saranam Ayyappa 🙏'});return}catch(e){if(e.name==='AbortError')return}
+ }
+ download();
+ if(wa){toast('Image saved — attach it in WhatsApp');setTimeout(()=>window.open('https://wa.me/?text='+encodeURIComponent('Swamiye Saranam Ayyappa 🙏 Poojai & Bhajan schedule (image attached)'),'_blank'),900)}
+ else toast('Sharing not supported here — image downloaded, attach it manually');
+}
+$('dl').onclick=download;$('share').onclick=()=>share(false);$('wa').onclick=()=>share(true);
+function stats(){const e=$('stats'),v=rows.filter(r=>r.date).map(r=>r.date).sort();
+ e.innerHTML=!rows.length?'':`<span class="chip">🪔 <b>${rows.length}</b> entries</span>`+(v.length?`<span class="chip">📅 ${fmtDate(v[0])} → ${fmtDate(v[v.length-1])}</span>`:'')+(rows.some(r=>!r.date||!r.name||!r.loc)?'<span class="chip warn">⚠ Some rows are incomplete</span>':'')}
+const render0=render;render=function(){render0();stats()};
+loadCfg();load();render();cfgUI();
+</script>
+</body>
+</html>
